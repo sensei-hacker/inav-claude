@@ -1,0 +1,33 @@
+diff --git a/src/main/drivers/sdcard/sdcard_sitl.c b/src/main/drivers/sdcard/sdcard_sitl.c
+index 98cb274322..5ae4fc25bc 100644
+--- a/src/main/drivers/sdcard/sdcard_sitl.c
++++ b/src/main/drivers/sdcard/sdcard_sitl.c
+@@ -19,6 +19,8 @@
+ #include <stdint.h>
+ #include <stdio.h>
+ #include <string.h>
++#include <stdlib.h>
++#include <unistd.h>
+ 
+ #include "platform.h"
+ 
+@@ -140,6 +142,19 @@ static bool sdcardSitl_transferBlock(bool isWrite)
+             return false;
+         }
+         fflush(imageFile);
++        {   // TEST ONLY: power-cut injection. SD_TRACE=file logs "<n> <block>" per write; SD_CUT_AFTER_WRITES=k dies after write k
++            static unsigned long writeCount;
++            writeCount++;
++            const char *tr = getenv("SD_TRACE");
++            if (tr) {
++                FILE *t = fopen(tr, "a");
++                if (t) { fprintf(t, "%lu %u\n", writeCount, (unsigned)sdcard.pendingOperation.blockIndex); fclose(t); }
++            }
++            const char *cut = getenv("SD_CUT_AFTER_WRITES");
++            if (cut && writeCount >= strtoul(cut, NULL, 10)) {
++                _exit(0);
++            }
++        }
+         return true;
+     }
+ 
