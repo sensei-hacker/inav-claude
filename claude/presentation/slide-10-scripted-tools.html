@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>slide-10-scripted-tools.md</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .timestamp {
+            color: #888;
+        }
+        .header {
+            color: #4fc3f7;
+            font-weight: bold;
+        }
+        .success {
+            color: #81c784;
+        }
+        .error {
+            color: #ff5252;
+        }
+        .filename {
+            color: #ffb74d;
+        }
+        .comment {
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+<pre>$ python3 claude/locks/lock_manager.py status
+inav:  LOCKED — task &#x27;investigate-fw-inflight-detection-dead-reckoning&#x27;, since 2026-10-27
+inav2: LOCKED — task &#x27;poc-pic-protocol-module-hardware&#x27;, since 2026-11-04
+inav3: unlocked (clean) — branch &#x27;maintenance-10.x&#x27;
+inav-configurator: LOCKED — task &#x27;tpa-breakpoint-default-and-migration&#x27;
+
+$ python3 claude/manager/scripts/project_ops.py unsent
+Unsent active projects (24):
+  - feature-motor-wizard-generalize   [📝 Planned]
+  - fix-angle-mode-euler-frame-coupling   [Unassigned]
+
+<span class="filename">$ python3 claude/agents/email-manager/email_ops.py archive developer task.md</span>
+(write, re-read and hash-verify before reporting success)
+</pre>
+</body>
+</html>

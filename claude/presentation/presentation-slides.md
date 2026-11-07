@@ -65,7 +65,7 @@ style: |
 
 <!--
 Speaker Notes: Programming 40 years.
-I've been using Claude Code to work on the a project with 150,000 lines of C code.
+I've been using Claude Code to work on a project with over 300,000 lines of C code.
 I ran into some problems working with Claude on this codebase, and I'm going to talk about how I solved those problems.
 -->
 
@@ -79,11 +79,11 @@ I ran into some problems working with Claude on this codebase, and I'm going to 
 
 <!--
 Speaker Notes: Before we dive in, let me give you quick context on the project I applied this on.
-It the same approach should work for most any coding project, and other things too.
+The same approach should work for most any coding project, and other things too.
 
-INAV is an open-source drone autopilot firmware. 150,000 lines of code - C code for the firmware that runs on the flight controller, plus JavaScript for the desktop configuration tool.
+INAV is an open-source drone autopilot firmware. Over 300,000 lines of C code for the firmware that runs on the flight controller, plus tens of thousands of lines of JavaScript for the desktop configuration tool.
 
-It uses a bunch different protocols - one's called MSP.
+It uses a bunch of different protocols - one's called MSP.
 
 But the specific code doesn't matter - these patterns work for any codebase.
 -->
@@ -92,7 +92,7 @@ But the specific code doesn't matter - these patterns work for any codebase.
 
 **INAV:** Open-source drone autopilot firmware
 
-**Codebase:** 150,000 lines
+**Codebase:** 360,000+ lines
 - C code (firmware)
 - JavaScript (configurator)
 
@@ -143,7 +143,7 @@ That's what context engineering solves.
 ✓ Not an AI limitation
 ✓ Structure problem
 
-* But the Opus model *is* bad - use Sonnet
+* But the Opus model *was* bad - use Sonnet
 ---
 
 <!--
@@ -164,13 +164,13 @@ Context engineering is loading the right information at the right time so the mo
 
 <pre class="diagram">
 ┌──────────────────────────────────────────────┐
-│  100k Lines of Code                          │
-│  + 5k Lines of Documentation                 │
+│  300k+ Lines of Code                          │
+│  + 10k Lines of Documentation                 │
 │  + Build Instructions                        │
 │  + Testing Guides                            │
 │  + Project Tracking                          │
 │  + Architecture Docs                         │
-│  = 110k+ Lines Total                         │
+│  = 310k+ Lines Total                         │
 └──────────────────┬───────────────────────────┘
                    ↓
         ┌──────────────────────┐
@@ -180,7 +180,7 @@ Context engineering is loading the right information at the right time so the mo
                    ↓
           ┌────────────────────┐
           │  Important info    │
-          │   Make sure to a   │
+          │  Make sure to ...  │
           └────────────────────┘
 </pre>
 
@@ -199,7 +199,7 @@ The manager role has references to guides about project tracking and task assign
 
 The developer role has coding standards and testing procedures.
 
-Release manager loads build and release workflows.
+Release manager loads build and release workflows. There's also a security analyst role, and sub-agents get their own lean role.
 
 Notice what each role DOESN'T load.
 
@@ -207,9 +207,9 @@ The developer never sees project management docs.
 
 The manager never sees build instructions.
 
-Without roles, you'd load all the documentation at once - that's 4,500 lines.
+Without roles, you'd load all the documentation at once - that's over ten thousand lines.
 
-With roles, you only load what's relevant. The manager gets 1,200 lines, not 4,500.
+With roles, you only load what's relevant. The manager gets about 530 lines, not ten thousand.
 
 Each role gets exactly what it needs, nothing more.
 
@@ -225,7 +225,7 @@ So that's a good start.
 
 ### 👔 MANAGER
 
-**Context Size:** ~1,200 lines
+**Role guide:** ~530 lines
 **Focus:** Planning & Coordination
 **Loads:** Project tracking
 **Doesn't Load:** Build instructions
@@ -236,7 +236,7 @@ So that's a good start.
 
 ### 💻 DEVELOPER
 
-**Context Size:** ~2,500 lines
+**Role guide:** ~360 lines (+ JIT guides)
 **Focus:** Implementation & Testing
 **Loads:** Code guides, test docs
 **Doesn't Load:** Project management
@@ -250,7 +250,7 @@ So that's a good start.
 
 ### 📦 RELEASE MANAGER
 
-**Context Size:** ~1,000 lines
+**Role guide:** ~440 lines
 **Focus:** Builds & Artifacts
 **Loads:** Release workflow
 **Doesn't Load:** Implementation
@@ -259,8 +259,10 @@ So that's a good start.
 
 ### Each role sees what it needs
 
-**WITHOUT roles:**<br /> All docs loaded 4,500 lines
-**WITH roles:**<br /> Only relevant docs 2,500 lines max
+*Also: Security Analyst, and a lean role for sub-agents*
+
+**WITHOUT roles:**<br /> All docs loaded 10,000+ lines
+**WITH roles:**<br /> Only the role's guide, ~500 lines max
 
 <div style="margin-top: 1.5em; opacity: 0.3; font-size: 0.8em; overflow: hidden; max-height: 40px;">
 
@@ -324,20 +326,20 @@ User reports: "terrain data doesn't load" in Mission Control.
 
 <!--
 Speaker Notes:
-While working, the developer follows a specified twelve-step process so it consistently does each step, like testing.
+While working, the developer follows a specified seventeen-step process so it consistently does each step, like testing.
 And at each step, it loads just the information for that step.
 And context loads at specific points.
 
 Step three - creating a branch? CRITICAL-BEFORE-CODE loads.
 That file has a sub-checklist: "Check lock files, use inav-architecture before searching."
 
-Steps four and seven - testing? CRITICAL-BEFORE-TEST loads testing philosophy.
+Steps five and eight - testing? CRITICAL-BEFORE-TEST loads testing philosophy.
 
-Step eight - committing? Git best practices load.
+Step ten - committing? Git best practices load.
 
-Step nine - creating a PR? CRITICAL-BEFORE-PR loads and mandates testing and code review.
+Step eleven - creating a PR? CRITICAL-BEFORE-PR loads and mandates testing and code review.
 
-Each guide is about a hundred lines. Short, focused checklists.
+Each guide is a couple hundred lines. Short, focused checklists.
 
 They appear exactly when you need them.
 
@@ -345,41 +347,36 @@ No giant "how to do everything" document loaded upfront.
 
 -->
 
-# Solution 2 - 12-Step Workflow + JIT Docs
+# Solution 2 - 17-Step Workflow + JIT Docs
 
 <div class="diagram" style="font-size: 0.65em;">
 
-Developer 12-Step Process:          Documentation Loads:
+Developer 17-Step Process:          Documentation Loads:
 
 1. Check inbox
-2. Read task                        [Task file: 80 lines]
+2. Read task                        [Task file: ~80 lines]
 
-3. Create git branch         ───►   [CRITICAL-BEFORE-CODE: 104 lines]
-                                    • Check lock files
-4. Reproduce bug (fails)     ───►   • Use test-engineer agent, other agents - not direct commands
-                                
-5. Implement fix             ───┐   [CRITICAL-BEFORE-TEST: 113 lines]
-                                │   • List of agents to use
-                                ├─► • Test philosophy
-                                    • Edge cases
+3. Create git branch         ───►   [CRITICAL-BEFORE-CODE: 189 lines]
+4. Draft user docs                  • Check lock files
+5. Reproduce bug (fails)     ───►   • Use agents - not direct commands
 
+6. Implement fix             ───┐   [CRITICAL-BEFORE-TEST: 160 lines]
+                                │   • Test philosophy
+7. Compile code (builder)       ├─► • Test first
+8. Verify fix (passes)       ───┘   • Edge cases
 
-6. Compile code              ───►   • inav-builder agent
-7. Verify fix (passes)       ───►   • test-engineer agent
+9. Finalize user docs
+10. Commit changes           ───►   [CRITICAL-BEFORE-COMMIT: 133 lines]
 
-8. Commit changes            ───►   [CRITICAL-BEFORE-COMMIT: 105 lines]
-                                    • Git best practices
+11. Create PR                ───►   [CRITICAL-BEFORE-PR: 250 lines]
+12. Check bot suggestions           • MANDATORY testing + code review
 
-9. Create PR                 ───►   [CRITICAL-BEFORE-PR: 171 lines]
-                                    • MANDATORY testing
-10. Check bot suggestions           • MANDATORY code review (code review agent)
-
-11. Report completion
-12. Archive assignment
+13-14. Record lessons / tools
+15-17. Report, notify, archive
 
 </div>
 
-**Total docs loaded: ~600 lines vs. 5,000+ all at once**
+**Total docs loaded: ~800 lines vs. 10,000+ all at once**
 
 ---
 
@@ -391,25 +388,19 @@ So it doesn't make the same mistake more than once - it remembers.
 # Self-Improving Guides
 
 ```markdown
-## Self-Improvement: Lessons Learned
+## Self-Improvement: Lessons
 
-When you discover something important about PRE-CODING SETUP
-that will likely help in future sessions, add it to this section.
-Only add insights that are:
-- **Reusable** - will apply to future pre-coding setup
-- **About setup/preparation** - lock files, branches, agent usage
-- **Concise** - one line per lesson
+Add concise, actionable one-liners (see guides/README.md
+Capture Rubric). State the rule, not the story.
+Put each lesson where the next reader will look:
+the guide, the agent file, or the skill.
 
-Use the Edit tool to append new entries.
-Format: `- **Brief title**: One-sentence insight`
-
-### Lessons
-
-- **Lock file timestamps**: Include timestamp for debugging
-  (e.g., inav.lock.2025-12-28-1430)
-- **Architecture first**: Use inav-architecture agent BEFORE Grep
-  when searching - saves 10+ minutes
-- **SITL directory**: SITL builds go in build_sitl/ not build/
+- **Fix blockers, don't route around them**: if a build
+  fails on an unrelated error, fix that error.
+- **Check for an existing upstream fix first**:
+  `gh pr list` before implementing from a plan.
+- **Architecture first**: Use inav-architecture agent
+  BEFORE Grep when searching - saves 10+ minutes
 
 <!-- Add new lessons above this line -->
 ```
@@ -419,13 +410,13 @@ Format: `- **Brief title**: One-sentence insight`
 ---
 
 <!--
-Speaker Notes: Several of the 12 steps say "call an agent."
+Speaker Notes: Several of the 17 steps say "call an agent."
 
-Step six - compile? Call inav-builder.
+Step seven - compile? Call inav-builder.
 
-Steps four and seven - testing? Call test-engineer.
+Steps five and eight - testing? Call test-engineer.
 
-Step nine - code review? Call inav-code-review.
+Step eleven - code review? Call inav-code-review.
 
 That's where agents come in - another level of context control.
 
@@ -435,15 +426,15 @@ Each agent has narrow knowledge. And critically, each agent has its OWN context 
 
 The agent's work doesn't pollute the main context.
 
-The inav-builder has 282 lines refrecncing about 1,400 lines of build knowledge.
+The inav-builder has 347 lines referencing about 1,400 lines of build knowledge.
 
-The test-engineer? 492 lines representing testing knowledge, with references to extensive testing docs.
+The test-engineer? 837 lines representing testing knowledge, with references to extensive testing docs.
 
-The msp-expert? 271 lines but it represents five thousand lines of protocol docs.
+The msp-expert? 284 lines but it represents five thousand lines of protocol docs.
 
-Currently I have 12 agents total. Thirty-three hundred lines of definitions representing twenty-six THOUSAND lines of knowledge.
+Currently I have 14 agents total. Fifty-seven hundred lines of definitions representing well over twenty-six THOUSAND lines of knowledge.
 
-What does that mean? Each agent definition is short - maybe 300 lines. But that definition gives it access to thousands of lines of documentation without loading it into the main context.
+What does that mean? Each agent definition is short - maybe 400 lines. But that definition gives it access to thousands of lines of documentation without loading it into the main context.
 
 The main Claude session never loads that.
 
@@ -459,7 +450,7 @@ Focused context.
 
 ### 🔨 inav-builder
 
-**Agent File:** 282 lines
+**Agent File:** 347 lines
 **Represents:** ~3,000 lines
 
 **Knows:**
@@ -478,7 +469,7 @@ Focused context.
 
 ### 🧪 test-engineer
 
-**Agent File:** 492 lines
+**Agent File:** 837 lines
 **Represents:** ~2,500 lines
 
 **Knows:**
@@ -497,7 +488,7 @@ Focused context.
 
 <div style="text-align: center; margin-top: 1em;">
 
-**10 agents total: 3,301 lines representing ~26,000 lines**
+**14 agents total: 5,700 lines representing 26,000+ lines**
 Main session never loads this - agents handle it.
 
 </div>
@@ -538,7 +529,7 @@ The structure does the work.
                       ↓
          ┌────────────────────────────┐
          │  Developer Role            │  [Focused Context]
-         │  Loads: 2,500 lines        │
+         │  Loads: ~360 lines        │
          └─────────────┬──────────────┘
                        ↓
             ┌─────────────────────────────┐
@@ -548,7 +539,7 @@ The structure does the work.
             └──────────────┬──────────────┘
                            ↓
                ┌───────────────────────────┐
-               │  Execute 12-Step Workflow │
+               │  Execute 17-Step Workflow │
                └────────────┬──────────────┘
                             ↓
                ┌───────────────────────────┐
@@ -567,13 +558,13 @@ The structure does the work.
 
 <!--
 Speaker Notes:
-But What if it still messses up sometimes?
+But What if it still messes up sometimes?
 There is an enforcement mechanism called hooks.
-There's a hook written in Python. It intercepts every tool call before it executes.
+There are hooks written in Python. The main one intercepts every tool call before it executes. Others handle session start, permission requests, and subagents.
 
 When Claude tries to run make directly, the hook catches it. Says "use the inav-builder agent". And it injects an explanation into Claude's context.
 
-The hook also manages permissions using a YAML config file. Allow, deny, or ask about specific commands.
+The hook also manages permissions using layered YAML config files. Allow, deny, or ask about specific commands.
 
 This prevents destructive operations and makes sure the right process gets followed.
 
@@ -621,6 +612,31 @@ User: <span class="emoji">😊</span>
 
 ### Hooks enforce the rules automatically
 
+*Session start, pre-tool-use, permission requests, stop*
+
+---
+
+<!--
+Speaker Notes: One more lesson, and it's about the process itself, not the AI.
+
+Early on, I had Claude hand-chain steps: write a lock file, copy an email, move a project folder. And sometimes a step silently failed, but Claude reported success anyway.
+
+So I replaced those fragile multi-step sequences with small scripts. lock_manager.py hands out locks, and refuses if the checkout is dirty. email_ops.py writes a message, re-reads it, and hashes it before reporting success. project_ops.py moves a project and updates both indexes together.
+
+The project index even says "do not edit this by hand, use the script."
+
+The pattern: when Claude keeps getting a multi-step operation wrong, don't write a longer instruction. Write a tool, and let the hook point Claude at it.
+
+This is real output from today's repo.
+-->
+
+# Scripts, Not Hand-Chained Steps
+
+![Screenshot: lock, project and email scripts](screenshots/slide-10-scripted-tools.png)
+
+**Fragile multi-step instructions → one verified script**
+`lock_manager.py` · `email_ops.py` · `project_ops.py`
+
 ---
 
 <!--
@@ -665,7 +681,7 @@ Speaker Notes: CRITICAL-BEFORE-CODE guide loads automatically with context-speci
 ---
 
 <!--
-Speaker Notes: It spawns the Test-engineer agent spawns to reproduce the issue using Chrome dev tools
+Speaker Notes: It spawns the test-engineer agent to reproduce the issue using Chrome dev tools
 -->
 
 # Real Example (4/9)
@@ -729,9 +745,9 @@ each section right when it needed them.
 <!--
 Speaker Notes: So what did this achieve?
 
-Seventy-eight projects completed in the last two months. Made me way more productive.
+Seventy-one projects completed in the last two months - four hundred in total. Made me way more productive.
 The previous two INAV maintainers spent a LOT of hours and a LOT of energy on the job.
-Claude is really helping to releive that burden for me.
+Claude is really helping to relieve that burden for me.
 
 But the real wins? Consistency and efficiency.
 
@@ -753,22 +769,22 @@ Claude follows a real development workflow, not just ad-hoc code generation.
 
 ### 📊 PRODUCTIVITY & CONSISTENCY
 
-**Projects Completed:** <span class="stats">78 in last 2 months</span>
+**Projects Completed:** <span class="stats">71 in last 2 months (400 total)</span>
 
 **Process Consistency:** <span class="stats">Really high</span>
-✓ Projects follow 12-step workflow
+✓ Projects follow 17-step workflow
 ✓ Testing before PR
 ✓ Code review before PR
 ✓ Lock file checks
 
-**Much more productive than 3 previous maintainers**
+**Much more productive than the previous maintainers**
 
 </div>
 <div>
 
 ### 📉 CONTEXT EFFICIENCY
 
-**Codebase:** 150,000 lines
+**Codebase:** 360,000+ lines
 
 **Typical task loads:**
 • ~1,500 lines (with system)
@@ -836,7 +852,7 @@ Start small and scale.
 
 <!--
 Speaker Notes: The system uses Claude Code to improve itself.
-Most of what you've seen here is was written by Claude, with my guidance.
+Most of what you've seen here was written by Claude, with my guidance.
 
 When we kept manually looking up MSP messages, I wanted an agent that just knows about the MSP protocol.
 So I used another agent, the create-agent agent to create an MSP protocol agent.
@@ -867,7 +883,7 @@ User: "We keep looking up MSP messages"
 Claude:
 1. Researches MSP docs
 2. Designs msp-expert agent
-3. Writes agent (271 lines)
+3. Writes agent (284 lines)
 4. Updates README
 
 Recursive improvement - an agent creating another agent.
@@ -909,7 +925,7 @@ You can reuse the structure.
 
 Just customize the content.
 
-Clone the directories. Use Calude to update the guides with your build commands and test frameworks. Create agents for your specific stuff.
+Clone the directories. Use Claude to update the guides with your build commands and test frameworks. Create agents for your specific stuff.
 
 The cool part? Use the create-agent agent to help build your new agents.
 
@@ -931,7 +947,7 @@ You can adapt them to your codebase.
 
 ### 🎯 UNIVERSAL WORKFLOW
 
-**12 steps work for most development projects**
+**17 steps work for most development projects**
 Firmware, web apps, data science...
 
 **The STRUCTURE is reusable**
@@ -1028,26 +1044,26 @@ Feel free to reach out on GitHub if you want to discuss adaptation approaches or
 inavflight/
 ├── .claude/                    # Claude Code configuration
 │   ├── settings.json           # Hooks, permissions
-│   ├── agents/                 # 10 agents, 3,301 lines
+│   ├── agents/                 # 14 agents, 5,700 lines
 │   │   ├── inav-builder.md
 │   │   ├── test-engineer.md
 │   │   └── msp-expert.md
-│   ├── skills/                 # 31 reusable workflows
+│   ├── skills/                 # 36 reusable workflows
 │   └── hooks/                  # Enforcement scripts
 │
 ├── claude/                     # Role-specific workspaces
 │   ├── manager/
-│   │   └── README.md           # 1,200 lines of context
+│   │   └── README.md           # ~530 lines
 │   ├── developer/
-│   │   ├── README.md           # 2,500 lines of context
+│   │   ├── README.md           # ~360 lines
 │   │   └── guides/
-│   │       ├── CRITICAL-BEFORE-CODE.md      (104 lines)
-│   │       ├── CRITICAL-BEFORE-TEST.md      (113 lines)
-│   │       ├── CRITICAL-BEFORE-COMMIT.md    (105 lines)
-│   │       └── CRITICAL-BEFORE-PR.md        (171 lines)
+│   │       ├── CRITICAL-BEFORE-CODE.md      (189 lines)
+│   │       ├── CRITICAL-BEFORE-TEST.md      (160 lines)
+│   │       ├── CRITICAL-BEFORE-COMMIT.md    (133 lines)
+│   │       └── CRITICAL-BEFORE-PR.md        (250 lines)
 │   ├── projects/
 │   │   ├── INDEX.md            # Active projects
-│   │   └── completed/          # 78 completed
+│   │   └── completed/          # 400 completed
 │   └── locks/                  # Concurrency control
 │
 └── CLAUDE.md                   # Entry point (role selection)
@@ -1064,6 +1080,7 @@ inavflight/
 ### Setup Cost
 - Initial structure takes time to build
 - Need to maintain documentation
+- Docs drift: this deck went stale in months
 
 ### Not Perfect
 - Still requires some human oversight

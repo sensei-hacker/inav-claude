@@ -7,7 +7,7 @@
 ## 📊 Main Files
 
 ### Presentation
-- **[presentation-slides.md](presentation-slides.md)** - Main presentation (Marp format, dark theme, 13 slides)
+- **[presentation-slides.md](presentation-slides.md)** - Main presentation (Marp format, dark theme, ~28 slides)
 - **[PRESENTATION-CHEAT-SHEET.md](PRESENTATION-CHEAT-SHEET.md)** - Quick reference for during talk
 - **[EXPORT-INSTRUCTIONS.md](EXPORT-INSTRUCTIONS.md)** - How to export to HTML/PDF/PPTX
 
@@ -69,12 +69,12 @@ firefox presentation.html
 
 ### Key Statistics
 
-- **Agents:** 10 total, 3,301 lines, representing ~26,000 lines
-- **Guides:** CODE (104), TEST (113), COMMIT (105), PR (171)
-- **Projects:** 78 completed in 2 months
+- **Agents:** 14 total, 5,700 lines, representing 26,000+ lines
+- **Guides:** CODE (189), TEST (160), COMMIT (133), PR (250)
+- **Projects:** 71 completed in the last 2 months (400 total)
 - **Context Efficiency:** ~1,500 lines vs ~10-15k without system
 
-### Universal 12-Step Workflow
+### Universal 17-Step Workflow
 
 Adaptable to any software project - same steps, customize content.
 
@@ -120,10 +120,10 @@ In a separate Claude session (fresh context):
 
 ## 📝 Presentation History
 
-**Created:** 2026-01-12
+**Created:** 2026-01-12 (numbers refreshed 2026-11-06)
 **Format:** Marp markdown with dark theme
 **Duration:** 12-15 minutes
-**Slides:** 13 total
+**Slides:** ~28 total
 **Iterations:** Multiple based on detailed feedback
 
 **Key Improvements:**

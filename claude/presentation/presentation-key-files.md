@@ -338,7 +338,7 @@ inavflight/
 │   ├── settings.json                  # Hooks, permissions (148 lines)
 │   ├── agents/                        # 10 specialized agents (~300 lines each)
 │   ├── skills/                        # 31 reusable workflows
-│   └── hooks/                         # 3 hook scripts (~400 lines each)
+│   └── hooks/                         # hook scripts (pre-tool-use, permissions, session, subagent, stop)
 │
 ├── claude/                            # Role-specific workspaces
 │   ├── manager/README.md              # Manager guide (240 lines)
