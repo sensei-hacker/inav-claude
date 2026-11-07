@@ -666,6 +666,16 @@ bash_rules:
     category: read
     decision: allow
 
+  # Wait loop for Freerouting output: `until [ -f $T/R1/routed.kicad_pcb ]`.
+  # Argument is anchored to a single literal test of a routed.kicad_pcb file
+  # under $T/R<n>/, so nothing else can ride along in the until condition.
+  - name: "Allow until-loop polling for Freerouting routed.kicad_pcb"
+    command_pattern: "^until$"
+    argument_pattern: "^\\[ -f \\$T/R[0-9]+/routed\\.kicad_pcb \\]$"
+    category: read
+    decision: allow
+    message: "Polling for Freerouting output file (existence test only)"
+
   # ===================================================================
   # Shell Variable Assignments
   # ===================================================================
