@@ -392,13 +392,6 @@ bash_rules:
     decision: allow
     message: "Flash firmware to flight controller via DFU using Node.js flasher (preserves settings)"
 
-  - name: "Allow tmp/rv2 transpiler comparison script (cmp.mjs)"
-    command_pattern: "^node$"
-    argument_pattern: "^cmp\\.mjs\\s+[\\d\\s-]+$"
-    category: read
-    decision: allow
-    message: "Scratch transpiler decompile/recompile comparison (tmp/rv2/cmp.mjs), numeric input only"
-
   - name: "Allow Python DFU preserve-settings flasher script (fallback method)"
     command_pattern: "^python3$"
     argument_pattern: "^(~/inavflight/|\\.\\./|/home/[^/\\s]+/Documents/planes/inavflight/)?claude/developer/scripts/build/flash-dfu-preserve-settings\\.py\\s+[\\w./~-]+\\.hex(\\s+\\w+)?$"
