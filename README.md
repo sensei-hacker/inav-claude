@@ -55,7 +55,7 @@ ln -s "$(pwd)" ~/inavflight
 
 These symlinks allow Claude Code to automatically load context when working in those directories, while keeping the actual context files version-controlled in this repository.
 
-### 4. Start Claude Code
+### 4. Start Claude Code and use the system!
 
 Start Claude from the project root directory:
 
@@ -64,10 +64,13 @@ claude
 ```
 
 Claude will read `CLAUDE.md` and ask which role you want to work in (Manager, Developer, or Release Manager).
+There are two primary roles you will want to use. Run one window as the `Manager` role, and one in `Developer` role.
+Tell the Manager to create a project for whatever you want to have done. Then tell the manager to send the project to the `Developer`.
+Tell the `Developer` to read their email and work on the assigned project.
 
 ## Roles and Workflow
 
-### Development Manager
+### Manager
 - **Directory:** `manager/`
 - **Responsibilities:** Project planning, task assignment, progress tracking
 - **Read:** `manager/README.md`
