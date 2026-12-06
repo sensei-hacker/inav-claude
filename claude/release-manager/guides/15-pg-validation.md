@@ -145,8 +145,16 @@ Due to conditional compilation (`#ifdef USE_I2C`, etc.), the same struct can hav
 4. Compare each struct:
    - Size unchanged → ✓ Pass
    - Size changed, version differs from the shipped baseline (modulo 16) → ✓ Pass
-   - Size changed, version NOT incremented → ❌ Fail build
+   - Size grew, version unchanged → ⚠️ Pass with a "grown" warning (appended fields only; see below)
+   - Size shrank or otherwise changed (not grown), version NOT incremented → ❌ Fail build
    - New struct (not in the baseline) → ➕ Listed, no check
+
+**Growing a PG struct without a version bump.** A struct that grows at an unchanged version passes the check (reported as "grown"), because `pgLoad()` copies `MIN(stored, size)` bytes. This is only safe when:
+1. New fields are appended at the **end** of the struct, never inserted.
+2. The tail is zero/default-safe: records stored by older firmware load with defaults for the new bytes.
+3. The first new field does not depend on non-default padding.
+
+The script checks sizes only, so the PR author and reviewer must verify these. Shrinking, or any non-growth size change at an unchanged version, still fails. PG versions are 4 bits and a bump resets users' settings, so appends should not bump.
 
 ## Troubleshooting
 
