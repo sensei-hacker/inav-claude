@@ -109,6 +109,32 @@ Verified: commanding `wind-down-fps = 10.0` held and read back exactly via
   `.01.csv` with the main flight fields, plus a `.01.gps.csv` GPS-only
   side-file) — make sure you're reading `wind[2]` from the main one, not
   whichever file `blackbox_decode` happens to print last.
+- **Pure pitch maneuvers often give no estimate; a banked turn does.**
+  In the RTH-estimator check (Dec 2026) elevator 120/hold 10 s left `wind[2]`
+  at exactly 0.0, and 300 gave only sparse readings. `turn.py` holds a
+  constant bank while pitching nose up/down (elevator +-200, 5 s each) and
+  produces an estimate. Run each wind case for 200 s or more: the estimator
+  is heavily filtered and the zero/updraft/downdraft runs only separate
+  after about 120 s. Compare against a zero-wind run, because zero wind has
+  a bias (`wind[2]` about +50..70 cm/s).
+- **The stock c172p needs the elevator sign flipped**: `wind_z_sign_test.py`
+  dives into the ground at zero wind; `turn.py` uses `-stab_pitch`.
+- **Result (Dec 2026): `getEstimatedWindSpeed(Z)` is NEU.** An injected
+  updraft (`wind-down-fps` negative) gives positive raw `wind[2]`.
+
+## Other scripts
+
+- **`turn.py`** - SITL/JSBSim banked-turn variant of `wind_z_sign_test.py`
+  (see Gotchas); needs `~/inavflight/inav-sitl-bench`. `tl.py` prints a
+  timeline of `wind[]` from a decoded blackbox CSV.
+- **`rth_wind_hitl.py`** - real-FC HITL scenario script for the RTH
+  remaining-time estimator (variable-dt synthetic plant, about 100 Hz over
+  USB, built on `../sitl/hitl_msp_serial.py`). Needs a build that exposes
+  the estimator through debug slots (a temporary local patch: not in
+  mainline) and `battery_capacity_unit=MWH`. On the test FC the wind
+  estimate stayed invalid under this synthetic plant (cause unknown), so
+  only the baseline path is verified. Original evidence:
+  `claude/developer/workspace/rth-estimator-jsbsim/hitl-results.md`.
 
 ## Usage
 

@@ -138,6 +138,7 @@ rule, not the story. Reference facts (SITL/MSP quirks) go at the bottom.
 - **A "rewrite real source, run it" test goes stale when the target gains a new import**: on `ERR_MODULE_NOT_FOUND`, check whether the target file grew an import the test's rewrite rules don't know, before blaming the test/env.
 - **`$TMPDIR` here resolves inside the repo tree, not `/tmp`**: for tests needing an isolated git repo, make the fixture a real `git init`'d repo (with a commit) or force `/tmp`.
 - **Native OS dialogs can't be tested via Chrome DevTools MCP**: `showSaveDialog`/`showOpenDialog` are GTK/native — test those manually.
+- **A unit-test stub can encode the same wrong convention as the bug it covers**: for frame/sign conventions (NED vs NEU), stub the producer's real convention and check it empirically once (`scripts/testing/inav/wind/`), then prove the test fails when the bug is put back. The RTH estimator's double-flipped vertical wind passed 21 tests until the stub was corrected.
 - **A background test-engineer agent can silently stall on an unapproved permission prompt**: zero progress across several polls on a quick step = suspect a stuck prompt, not a slow build.
 - **INAV `unit_test()` CMake requires a sibling `.h` for every `depends` entry**: a `.c` whose header lives in vendored `lib/` must be wired via `extra_sources`, not `depends`.
 - **Verify JS mirrors of firmware algorithms with a diff harness, not by hand**: drive the real JS module and diff against the C model (harness at `claude/agents/target-developer/scripts/compare-js-c/`).
