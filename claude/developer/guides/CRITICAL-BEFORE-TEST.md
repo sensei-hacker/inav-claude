@@ -158,4 +158,5 @@ rule, not the story. Reference facts (SITL/MSP quirks) go at the bottom.
 - **inav-configurator JS/HTML edits need no build/flash** — Electron loads source directly; only build when adding new files.
 - **Verify a sign convention against the variable's real consumer** — `pitch >0` means opposite things in nav target vs estimated attitude.
 
+- **To prove a second IMU works on hardware, set `gyro_to_use = 1` and check `status` shows the gyro**: with only `gyro_secondary_enabled = ON`, a failed probe shows up just as higher load in `status`/`tasks`.
 <!-- Add new lessons above this line -->
