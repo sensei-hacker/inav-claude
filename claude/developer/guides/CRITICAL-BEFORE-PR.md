@@ -119,6 +119,9 @@ git diff <base-branch>...HEAD
 git log <base-branch>..HEAD
 ```
 
+Repeat the check for existing PRs and issues (`CRITICAL-BEFORE-CODE.md` step 0.5): someone may
+have opened one since you started.
+
 ### 2. Verify All Changes Committed
 ```bash
 git status  # Should show "nothing to commit, working tree clean"
