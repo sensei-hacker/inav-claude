@@ -278,3 +278,9 @@ Dispatch these with the Agent tool when a review needs more than the CLI steps a
 - `claude/developer/guides/CRITICAL-BEFORE-MERGE.md` - Merge-direction rules and the GitHub web conflict-resolver trap — read before recommending or performing a merge
 - `claude/developer/guides/coding-standards.md` - Primary coding standards referenced by `inav-code-review`
 - `claude/developer/guides/root-cause-analysis.md` - Useful when a review finding needs deeper investigation
+
+### "Can this bad input really happen?" - check the Configurator
+
+For MSP input validation PRs, read what the Configurator actually sends before calling a case
+unlikely. On PR #12288 an ordinary "Add Range" + Save sent aux channel -1 (=255). Also check what
+the Configurator does when the FC now refuses the write.

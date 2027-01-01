@@ -67,3 +67,10 @@ Everything else in this directory (`sitl_arm_test.py`,
 `probe_nav_pos_estimator_health.py`, etc.) targets SITL over TCP, not real
 hardware. See the top-level `claude/developer/scripts/testing/inav/README.md`
 for the full index.
+
+## PR review: base vs fix
+
+`pr_base_vs_fix_checks.py <check> <SITL.elf>` starts SITL on a fresh EEPROM and runs one MSP
+scenario (OSD position update, bad mode ranges, mission upload vs autoland approaches,
+fixed-wing AUTOTUNE with injected gyro). Copy a check to add a new one; it also shows how to
+drive `hitl_msp_serial.MspSerialClient` over TCP.

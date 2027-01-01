@@ -306,6 +306,7 @@ See [mwptools documentation](https://github.com/stronnag/mwptools/blob/master/do
 
 ## Safety Notes
 
+- "Settings preserved" only means the config sector was not erased. If the new firmware has a different `EEPROM_CONF_VERSION` (`src/main/config/config_eeprom.h`, e.g. 9.1 = 126, 10.0 = 127) it resets the whole config on first boot. Save `diff all` before flashing across versions.
 - **ALWAYS** verify you're flashing the correct target for your hardware
 - **Backup** your settings using CLI `dump` command before flashing
 - **Double-check** file paths and target names
