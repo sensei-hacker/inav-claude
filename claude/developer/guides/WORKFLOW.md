@@ -17,7 +17,7 @@ Each step names the agent/skill to use and the guide to read first.
 ## The 17 steps
 
 1. **Check inbox for assignments** — `email-manager` agent ("Read my inbox. Current role: developer").
-2. **Read the task assignment** — the task file in the inbox.
+2. **Read the task assignment, then check for existing PRs and issues** — the task file in the inbox; read `CRITICAL-BEFORE-CODE.md` step 0.5.
 3. **Create a git branch** — `git-workflow` skill / `scripts/git/new-branch.sh`. Read `CRITICAL-BEFORE-CODE.md`, `git-workflow.md`.
 4. **Draft user documentation (if needed)** — only for new features / behavior changes. Read `CRITICAL-BEFORE-CODE.md` step 3.
 5. **Reproduce the issue (test should fail)** — `test-engineer` agent. Read `CRITICAL-BEFORE-TEST.md`.
@@ -38,7 +38,7 @@ Each step names the agent/skill to use and the guide to read first.
 
 | When | Read | Workflow step(s) |
 |------|------|------------------|
-| Starting a task (lock, branch, implement) | `CRITICAL-BEFORE-CODE.md` | 3, 4, 6 |
+| Starting a task (existing work, lock, branch, implement) | `CRITICAL-BEFORE-CODE.md` | 2, 3, 4, 6 |
 | Testing / reproducing | `CRITICAL-BEFORE-TEST.md` | 5, 8 |
 | Committing | `CRITICAL-BEFORE-COMMIT.md` | 10 |
 | PR creation and follow-up | `CRITICAL-BEFORE-PR.md` | 9, 11, 12 |

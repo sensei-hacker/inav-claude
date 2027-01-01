@@ -1,6 +1,6 @@
 # ⚠️ CRITICAL CHECKLIST - Read Before Modifying Any Code
 
-> **Workflow:** steps 3, 4, 6 of 17 → `WORKFLOW.md`.
+> **Workflow:** steps 2, 3, 4, 6 of 17 → `WORKFLOW.md`.
 
 **STOP! Complete this checklist before making ANY code changes:**
 
@@ -15,6 +15,30 @@ discovery-narrative comments or docs ("used to be X", "this used to fail
 because Y") — describe only the current state and current rationale; history
 belongs in the commit message, not the code or guide text.
 Comments are for the rare case where the code itself would be confusing — keep them short and skip them entirely when the code is already clear.
+
+## 0.5. Check for Existing PRs and Issues
+
+**Every time, before creating a branch, and again right before opening the PR.** Check both
+repos: a change in one often has a counterpart in the other.
+
+```bash
+REPO=iNavFlight/inav   # then again with iNavFlight/inav-configurator
+# PRs of the last 90 days that touch the same files or have a keyword in the title
+gh pr list --repo $REPO --state all --limit 1000 \
+  --search "updated:>=$(date -d '90 days ago' +%F)" --json number,state,title,author,files \
+  --jq '.[] | select((.title | test("servo|mixer"; "i")) or any(.files[].path; test("flight/servos\\.c$"))) | "#\(.number) \(.state) @\(.author.login) \(.title)"'
+# PRs and issues of any age, abandoned ones too
+gh search issues --include-prs --repo $REPO "servo mixer"
+```
+
+- Report every PR or issue that is probably related before going on. If there is already a good
+  fix, cherry-pick it rather than re-deriving it.
+- Read the diff of a related PR and ask whether both changes still work once both are merged.
+  Git reports no conflict when one change undoes the other from a different file.
+- If a PR goes in a similar direction, open, closed or abandoned, suggest to the user to get its
+  author on board before the work starts: say what is planned and ask whether they want to join in
+  or are still working on theirs. Draft that comment for the user, never post it yourself.
+- If you go on, name the related PRs and issues in the PR description, and credit what you build on.
 
 ## 1. Acquire a Lock
 
@@ -175,7 +199,6 @@ Add concise, actionable one-liners (see `guides/README.md` Capture Rubric). Stat
 rule, not the story.
 
 - **Fix blockers, don't route around them**: if a build fails on an unrelated error, fix that error rather than simulating the linker.
-- **Check for an existing upstream fix first**: `gh pr list`/web-search before implementing from a plan — cherry-pick a better existing fix rather than re-deriving it.
 - **Security-critical code: fewer knobs, shorter functions** — don't add a knob/parameter unless something concrete needs it.
 - **"Live in production" ≠ authorize importing as-is**: evaluate every hunk; flag credentials, no-op auth checks, or always-success endpoints for explicit confirmation.
 - **Verify bot review comments by tracing the code, don't dismiss them** — they're often real, non-obvious bugs.
